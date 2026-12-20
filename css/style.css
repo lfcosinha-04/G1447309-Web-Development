@@ -1,0 +1,657 @@
+/*
+  Discover Rio - style.css
+  ------------------------------------------------------------
+  This file combines the lecturer's two Week 3 style sheets:
+    - styles/mobile.css  (mobile styles, loaded first)
+    - styles/desktop.css (loaded with media="only screen and (min-width : 720px)")
+  The mobile styles come first. The desktop styles now sit inside
+  @media (min-width: 720px), which is the same breakpoint the lecturer used.
+  One extra tablet breakpoint (600px) was added for the attraction cards.
+
+  Colours used across the website:
+    Dark blue  #0b3d5c  header, headings, links
+    Green      #1e6b3a  buttons
+    Sand       #f6efe2  page sections and cards
+    White      #ffffff
+    Text       #1d2a33
+*/
+
+/* Raleway font kept from the lecturer's desktop.css */
+@import url(https://fonts.googleapis.com/css?family=Raleway);
+
+/* ============================================================
+   1. MOBILE STYLES (from mobile.css, adapted)
+   ============================================================ */
+
+body {
+  font-family: helvetica, arial, sans-serif;
+  font-size: 1em;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  color: #1d2a33;
+  background-color: #ffffff;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Raleway', helvetica, arial, sans-serif;
+  color: #0b3d5c;
+  line-height: 1.2;
+}
+
+a {
+  color: #0b3d5c;
+}
+
+a:hover {
+  color: #1e6b3a;
+}
+
+/* Visible focus outline for keyboard users (pseudo-class :focus-visible) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #0b3d5c;
+  outline-offset: 2px;
+}
+
+/* Anything with the hidden attribute must stay hidden,
+   even if another rule gives it display: flex (attribute selector) */
+[hidden] {
+  display: none !important;
+}
+
+/* Skip link: hidden off screen until it receives keyboard focus */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background-color: #ffffff;
+  color: #0b3d5c;
+  padding: 10px;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  left: 10px;
+}
+
+/* Styling the main and the footer (lecturer's rule) */
+.container {
+  width: 100%;
+}
+
+main,
+footer {
+  padding: 0 15px;
+}
+
+/* Styling the header (lecturer's rule, new colour) */
+header {
+  background-color: #0b3d5c;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.6em;
+}
+
+header h1 a {
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Amend the logo (lecturer's rule) */
+#logo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+}
+
+/* Styling the Burger Menu (lecturer's rules).
+   The burger is now a <button> so that it works with the keyboard. */
+.burger {
+  background: none;
+  border: 2px solid transparent;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.burger > .line {
+  display: block;
+  width: 35px;
+  height: 5px;
+  background-color: #fff;
+  margin: 6px 0;
+}
+
+.burger:focus-visible {
+  outline: 3px solid #fff;
+}
+
+/* Mobile Navigation (lecturer's rules) */
+nav ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Give each link more padding and a border along the bottom */
+nav ul li {
+  border-bottom: 1px solid #5d7f96;
+  padding: 5px 15px;
+}
+
+/* Make the navigation links clickable across the width of the screen */
+nav ul li a {
+  display: inline-block;
+  width: 100%;
+  font-weight: bold;
+  text-decoration: none;
+  color: #fff;
+  padding: 8px 0;
+}
+
+nav ul li a:hover {
+  color: #f6efe2;
+  text-decoration: underline;
+}
+
+/* Highlight the link of the current page (attribute selector) */
+nav a[aria-current="page"] {
+  text-decoration: underline;
+}
+
+nav a:focus-visible {
+  outline: 3px solid #fff;
+}
+
+/* Adds a CSS transition to animate the menu (lecturer's rule).
+   visibility: hidden stops keyboard users tabbing into the closed menu. */
+nav {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: height 0.3s ease, visibility 0.3s;
+}
+
+nav.active {
+  height: 280px;
+  visibility: visible;
+}
+
+/* Favourites counter shown in the navigation */
+.fav-count {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 6px;
+  border-radius: 10px;
+  background-color: #f6efe2;
+  color: #0b3d5c;
+  text-align: center;
+}
+
+/* Resize the image (lecturer's rule) */
+.resize-img {
+  width: 100%;
+  height: auto;
+}
+
+/* Page sections */
+section {
+  margin-bottom: 30px;
+}
+
+.intro {
+  font-size: 1.1em;
+}
+
+/* Hero / banner on the home page */
+.hero {
+  position: relative;
+  margin: 0 -15px 20px;
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-text {
+  background-color: #0b3d5c;
+  color: #fff;
+  padding: 15px;
+}
+
+.hero-text h2 {
+  color: #fff;
+  margin-top: 0;
+}
+
+/* Buttons and button-style links */
+.btn {
+  display: inline-block;
+  font-size: 1em;
+  font-weight: bold;
+  padding: 10px 16px;
+  border: 2px solid #1e6b3a;
+  border-radius: 6px;
+  background-color: #1e6b3a;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #14522b;
+  border-color: #14522b;
+  color: #fff;
+}
+
+/* Outline version of the button */
+.btn-secondary {
+  background-color: #fff;
+  color: #1e6b3a;
+}
+
+.btn-secondary:hover {
+  background-color: #e6f2ea;
+  color: #14522b;
+}
+
+/* Button used when an attraction is already saved */
+.btn.saved {
+  background-color: #0b3d5c;
+  border-color: #0b3d5c;
+}
+
+/* Attraction cards (Flexbox, Week 2) */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card {
+  flex: 1 1 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #f6efe2;
+  border: 1px solid #e2d5bb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.card-body {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+}
+
+.card-meta {
+  margin: 0 0 10px;
+  font-size: 0.95em;
+}
+
+.category {
+  display: inline-block;
+  background-color: #0b3d5c;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+.card-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+}
+
+/* Extra details inside each card (shown and hidden with JavaScript) */
+.details {
+  background-color: #fff;
+  border-left: 4px solid #1e6b3a;
+  padding: 5px 15px;
+  margin-bottom: 15px;
+}
+
+.details ul {
+  padding-left: 20px;
+}
+
+/* Search and filter controls */
+.search-filter {
+  background-color: #f6efe2;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.filter-btn {
+  font-size: 1em;
+  padding: 8px 14px;
+  border: 2px solid #0b3d5c;
+  border-radius: 20px;
+  background-color: #fff;
+  color: #0b3d5c;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  background-color: #e3edf3;
+}
+
+/* The selected category button */
+.filter-btn.active {
+  background-color: #0b3d5c;
+  color: #fff;
+}
+
+/* Status and feedback messages */
+.status-message {
+  font-weight: bold;
+  color: #1e6b3a;
+  min-height: 1.5em;
+}
+
+.error {
+  color: #b00020;
+  font-size: 0.95em;
+  margin: 5px 0 0;
+}
+
+.success {
+  color: #1e6b3a;
+  background-color: #e6f2ea;
+  border: 2px solid #1e6b3a;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.form-error {
+  color: #b00020;
+  background-color: #fdecee;
+  border: 2px solid #b00020;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+/* Sidebar (lecturer's .sidebar, now an <aside>) */
+.sidebar {
+  padding: 15px 20px;
+  border: 1px solid #e2d5bb;
+  border-radius: 8px;
+  background-color: #f6efe2;
+}
+
+/* Styling the form (lecturer's rules) */
+form > div {
+  margin: 15px 0;
+}
+
+/* Labels sit on top of the form elements on mobile */
+label {
+  display: block;
+  font-weight: bold;
+}
+
+/* Stretch the input text fields across the width (attribute selectors) */
+input[type="text"],
+input[type="email"],
+input[type="search"],
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  font-size: 1em;
+  border: 2px solid #5d7f96;
+  border-radius: 4px;
+}
+
+textarea {
+  min-height: 150px;
+}
+
+/* Red border on fields that failed validation */
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: #b00020;
+}
+
+/* Stretch the submit button on mobile (lecturer's rule) */
+.submitContainer .btn {
+  width: 100%;
+  padding: 15px;
+}
+
+/* Styling the table (lecturer's rules) */
+table {
+  width: 100%;
+  max-width: 600px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px 4px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  text-transform: uppercase;
+  border-bottom: 4px solid #0b3d5c;
+  background-color: #fff;
+}
+
+tr:nth-child(even) {
+  background-color: #f6efe2;
+}
+
+/* Styling the definition list (lecturer's rules) */
+dt {
+  font-weight: bold;
+  border-top: 1px dashed #b9a98a;
+  padding: 10px 0 0;
+}
+
+dt:first-child {
+  border-top: none;
+}
+
+dd {
+  margin-left: 0;
+  padding: 0 0 10px 0;
+}
+
+/* Images on the About page */
+figure {
+  margin: 0 0 20px;
+}
+
+figcaption {
+  font-size: 0.9em;
+  font-style: italic;
+}
+
+/* Styling the footer (lecturer's rule, new colours) */
+footer {
+  border-top: 4px solid #1e6b3a;
+  margin-top: 30px;
+  padding: 15px;
+  font-size: 0.9em;
+  text-align: center;
+  background-color: #f6efe2;
+}
+
+footer p {
+  margin: 5px 0;
+}
+
+/* ============================================================
+   2. TABLET STYLES (new breakpoint for the cards)
+   ============================================================ */
+@media (min-width: 600px) {
+  /* Two cards per row */
+  .card {
+    flex: 1 1 calc(50% - 20px);
+  }
+
+  .hero-text {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    max-width: 450px;
+    border-radius: 8px;
+    background-color: rgba(11, 61, 92, 0.92);
+  }
+}
+
+/* ============================================================
+   3. DESKTOP STYLES (from desktop.css, same 720px breakpoint)
+   ============================================================ */
+@media (min-width: 720px) {
+  .container {
+    margin: auto;
+    max-width: 1200px; /* stops the container exceeding 1200px in width */
+  }
+
+  header {
+    border-radius: 0 0 8px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Hide the burger menu */
+  .burger {
+    display: none;
+  }
+
+  /* Show the navigation as a normal horizontal menu */
+  nav {
+    height: auto;
+    overflow: auto;
+    visibility: visible;
+  }
+
+  nav ul {
+    flex-direction: row;
+    padding-right: 10px;
+  }
+
+  nav ul li {
+    border-bottom: none;
+    border-left: 1px solid #5d7f96;
+    padding: 0 10px;
+  }
+
+  nav li:first-child {
+    border-left: none;
+  }
+
+  .hero {
+    margin: 20px 0;
+  }
+
+  .hero img {
+    border-radius: 8px;
+  }
+
+  /* Section and sidebar side by side (lecturer's main/section/.sidebar flex layout) */
+  .two-columns {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+  }
+
+  .two-columns > section {
+    flex: 1 1 auto;
+  }
+
+  .two-columns > .sidebar {
+    flex: 0 0 280px;
+  }
+
+  /* Styling the Form for Desktop (lecturer's rules) */
+  form > div {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  /* Labels sit to the left of the fields */
+  form label {
+    width: 120px;
+    padding-top: 12px;
+  }
+
+  form input[type="text"],
+  form input[type="email"],
+  form textarea {
+    flex: 1;
+  }
+
+  /* Error messages line up under the fields */
+  form .error {
+    width: 100%;
+    padding-left: 120px;
+  }
+
+  .submitContainer {
+    justify-content: flex-end;
+  }
+
+  .submitContainer .btn {
+    width: auto;
+  }
+
+  .left-float {
+    float: left;
+    width: 45%;
+    padding: 0 20px 10px 0;
+  }
+}
+
+/* ============================================================
+   4. LARGE DESKTOP (three cards per row)
+   ============================================================ */
+@media (min-width: 1000px) {
+  .card {
+    flex: 1 1 calc(33.333% - 20px);
+    max-width: calc(33.333% - 13px);
+  }
+}
+
+/* Table caption on the About page */
+caption {
+  text-align: left;
+  font-style: italic;
+  padding-bottom: 8px;
+}

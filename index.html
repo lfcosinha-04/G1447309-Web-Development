@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Discover Rio :: Home</title>
+    <!-- Basic SEO metadata -->
+    <meta name="description" content="Discover Rio is a tourist guide to Rio de Janeiro, Brazil, with the city's top attractions, beaches and landmarks." />
+    <!-- Open Graph tags: control how the page looks when shared on social media -->
+    <meta property="og:title" content="Discover Rio :: Home" />
+    <meta property="og:description" content="A simple tourist guide to Rio de Janeiro's top attractions." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="media/images/hero-rio-1600.jpg" />
+    <link rel="icon" type="image/png" href="media/images/favicon.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body data-page="home">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="container">
+      <header>
+        <div id="logo">
+          <h1><a href="index.html">Discover Rio</a></h1>
+
+          <!--Adding the Burger Menu (a button so it works with the keyboard)-->
+          <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+            <span class="line"></span>
+            <span class="line"></span>
+            <span class="line"></span>
+          </button>
+        </div>
+        <nav id="main-nav" aria-label="Main navigation">
+          <ul>
+            <li><a href="index.html" aria-current="page">Home</a></li>
+            <li><a href="attractions.html">Attractions</a></li>
+            <li><a href="favourites.html">Favourites <span class="fav-count">0</span></a></li>
+            <li><a href="about.html">About Rio</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main id="main-content">
+        <!-- Hero / banner -->
+        <section class="hero">
+          <img
+            src="media/images/hero-rio-1600.jpg"
+            srcset="media/images/hero-rio-800.jpg 800w, media/images/hero-rio-1600.jpg 1600w"
+            sizes="(min-width: 1200px) 1200px, 100vw"
+            width="1600"
+            height="700"
+            alt="View over Rio de Janeiro with Sugarloaf Mountain rising above Guanabara Bay"
+          />
+          <div class="hero-text">
+            <h2>Welcome to Rio de Janeiro</h2>
+            <p>Mountains, beaches and a city full of music. Plan your visit with our simple guide.</p>
+            <a class="btn" href="attractions.html">Explore attractions</a>
+          </div>
+        </section>
+
+        <!-- Short introduction -->
+        <section>
+          <h2>Your guide to the Marvellous City</h2>
+          <p class="intro">
+            Rio de Janeiro, known in Brazil as the <em>Cidade Maravilhosa</em> (Marvellous City), sits between green
+            mountains and the Atlantic Ocean. Discover Rio brings together the city's best-known sights, so first-time
+            visitors can find what to see, where it is and why it is worth the trip.
+          </p>
+          <p>
+            Browse the attractions, save your favourites to build your own list of places, and read about what makes
+            Rio special before you go.
+          </p>
+        </section>
+
+        <!-- Featured attractions -->
+        <section>
+          <h2>Featured attractions</h2>
+          <div class="cards">
+            <article class="card">
+              <img src="media/images/christ-the-redeemer.jpg" width="800" height="600" alt="The Christ the Redeemer statue with its arms open, on top of Corcovado mountain" />
+              <div class="card-body">
+                <h3>Christ the Redeemer</h3>
+                <p class="card-meta"><span class="category">Landmark</span> <span class="location">Corcovado</span></p>
+                <p>The famous statue that watches over the city from the top of Corcovado mountain.</p>
+              </div>
+            </article>
+
+            <article class="card">
+              <img src="media/images/sugarloaf-mountain.jpg" width="800" height="600" alt="Sugarloaf Mountain rising from the water at the entrance to Guanabara Bay" />
+              <div class="card-body">
+                <h3>Sugarloaf Mountain</h3>
+                <p class="card-meta"><span class="category">Landmark</span> <span class="location">Urca</span></p>
+                <p>Take the cable car to the top for some of the best views of Rio, especially at sunset.</p>
+              </div>
+            </article>
+
+            <article class="card">
+              <img src="media/images/copacabana-beach.jpg" width="800" height="600" alt="The long curved sand of Copacabana Beach with apartment buildings behind it" />
+              <div class="card-body">
+                <h3>Copacabana Beach</h3>
+                <p class="card-meta"><span class="category">Beach</span> <span class="location">Copacabana</span></p>
+                <p>Four kilometres of golden sand and the famous wave-patterned promenade.</p>
+              </div>
+            </article>
+          </div>
+          <p><a class="btn btn-secondary" href="attractions.html">See all six attractions</a></p>
+        </section>
+      </main>
+
+      <footer>
+        <p>&copy; 2026 Discover Rio. A student project for CPU4104 Web Development.</p>
+        <p>You have viewed this page <span id="visit-count">0</span> time(s) on this device.</p>
+        <p>Photo credits are listed in the README file.</p>
+      </footer>
+    </div>
+  </body>
+</html>

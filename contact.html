@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Discover Rio :: Contact</title>
+    <meta name="description" content="Send an enquiry to Discover Rio, a student-made tourist guide to Rio de Janeiro." />
+    <meta property="og:title" content="Discover Rio :: Contact" />
+    <meta property="og:description" content="Questions about visiting Rio de Janeiro? Send us an enquiry." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="media/images/hero-rio-1600.jpg" />
+    <link rel="icon" type="image/png" href="media/images/favicon.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body data-page="contact">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="container">
+      <header>
+        <div id="logo">
+          <h1><a href="index.html">Discover Rio</a></h1>
+
+          <!--Adding the Burger Menu (a button so it works with the keyboard)-->
+          <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+            <span class="line"></span>
+            <span class="line"></span>
+            <span class="line"></span>
+          </button>
+        </div>
+        <nav id="main-nav" aria-label="Main navigation">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="attractions.html">Attractions</a></li>
+            <li><a href="favourites.html">Favourites <span class="fav-count">0</span></a></li>
+            <li><a href="about.html">About Rio</a></li>
+            <li><a href="contact.html" aria-current="page">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main id="main-content">
+        <div class="two-columns">
+          <section>
+            <h2>Contact us</h2>
+            <p>Have a question about visiting Rio? Fill in the form below. All fields are required.</p>
+
+            <!-- novalidate turns off the browser's own pop-ups so that our JavaScript validation is used instead -->
+            <form id="contact-form" novalidate>
+              <div>
+                <label for="name">Name:</label>
+                <input type="text" name="name" id="name" autocomplete="name" aria-describedby="name-error" />
+                <p class="error" id="name-error"></p>
+              </div>
+              <div>
+                <label for="email">Email:</label>
+                <input type="email" name="email" id="email" autocomplete="email" aria-describedby="email-error" />
+                <p class="error" id="email-error"></p>
+              </div>
+              <div>
+                <label for="message">Message:</label>
+                <textarea name="message" id="message" aria-describedby="message-error"></textarea>
+                <p class="error" id="message-error"></p>
+              </div>
+              <div class="submitContainer">
+                <button type="submit" class="btn">Send Message</button>
+              </div>
+            </form>
+
+            <!-- Feedback message after the form is checked -->
+            <div id="form-message" aria-live="polite"></div>
+          </section>
+
+          <aside class="sidebar" aria-labelledby="note-heading">
+            <h3 id="note-heading">Please note</h3>
+            <p>
+              This contact form is a front-end demonstration for a university project. Your details are checked in the
+              browser, but no message is sent or stored anywhere.
+            </p>
+            <h3>Visitor information</h3>
+            <p>For official tourist information, visit the Rio de Janeiro city tourism office when you arrive.</p>
+          </aside>
+        </div>
+      </main>
+
+      <footer>
+        <p>&copy; 2026 Discover Rio. A student project for CPU4104 Web Development.</p>
+        <p>You have viewed this page <span id="visit-count">0</span> time(s) on this device.</p>
+        <p>Photo credits are listed in the README file.</p>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Discover Rio :: About Rio de Janeiro</title>
+    <meta name="description" content="An introduction to Rio de Janeiro, Brazil: its landscape, culture, music, Carnival and useful facts for visitors." />
+    <meta property="og:title" content="Discover Rio :: About Rio de Janeiro" />
+    <meta property="og:description" content="What makes Rio de Janeiro distinctive, plus quick facts for visitors." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="media/images/lapa-arches.jpg" />
+    <link rel="icon" type="image/png" href="media/images/favicon.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body data-page="about">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="container">
+      <header>
+        <div id="logo">
+          <h1><a href="index.html">Discover Rio</a></h1>
+
+          <!--Adding the Burger Menu (a button so it works with the keyboard)-->
+          <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+            <span class="line"></span>
+            <span class="line"></span>
+            <span class="line"></span>
+          </button>
+        </div>
+        <nav id="main-nav" aria-label="Main navigation">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="attractions.html">Attractions</a></li>
+            <li><a href="favourites.html">Favourites <span class="fav-count">0</span></a></li>
+            <li><a href="about.html" aria-current="page">About Rio</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main id="main-content">
+        <div class="two-columns">
+          <section>
+            <h2>About Rio de Janeiro</h2>
+            <p class="intro">
+              Rio de Janeiro is Brazil's second-largest city and one of the most visited places in South America. It was
+              the capital of Brazil until 1960 and is still the country's best-known city around the world.
+            </p>
+
+            <h3>What makes Rio distinctive</h3>
+
+            <h4>A city between the mountains and the sea</h4>
+            <p>
+              Few cities have a setting like Rio. Granite peaks such as Corcovado and Sugarloaf rise straight out of the
+              city, and long beaches run along the Atlantic coast. In 2012 UNESCO added Rio's landscape to the World
+              Heritage List as "Carioca Landscapes between the Mountain and the Sea". The Tijuca Forest, inside the city,
+              is one of the largest urban forests in the world.
+            </p>
+
+            <h4>Music, Carnival and culture</h4>
+            <figure>
+              <img src="media/images/lapa-arches.jpg" width="800" height="600" class="resize-img" alt="The white double row of arches of the Lapa Aqueduct in central Rio" />
+              <figcaption>The Lapa Arches, an old aqueduct at the heart of Rio's nightlife district.</figcaption>
+            </figure>
+            <p>
+              Rio is the home of samba and bossa nova. Every year its Carnival fills the streets with music and the
+              famous samba school parades take place in the Sambadrome. The Lapa district is known for live music, and
+              Santa Teresa, on the hill above it, for its artists and historic tram.
+            </p>
+
+            <h4>Football and the beach lifestyle</h4>
+            <figure>
+              <img src="media/images/maracana-stadium.jpg" width="800" height="600" class="resize-img" alt="Aerial view of the Maracanã football stadium, with its white oval roof around the pitch" />
+              <figcaption>The Maracanã stadium hosted the FIFA World Cup finals of 1950 and 2014.</figcaption>
+            </figure>
+            <p>
+              People from Rio are called <em>Cariocas</em>. Daily life often happens outdoors: beach football and
+              volleyball, juice bars, and walks or bike rides along the seafront. The Maracanã stadium is one of the
+              most famous football grounds in the world.
+            </p>
+
+            <h3>Getting around</h3>
+            <table>
+              <caption>Ways to travel around Rio de Janeiro</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Transport</th>
+                  <th scope="col">Good for</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Metro</td>
+                  <td>Fast trips between the city centre, Copacabana and Ipanema.</td>
+                </tr>
+                <tr>
+                  <td>Bus</td>
+                  <td>Reaching most areas of the city, including the Botanical Garden.</td>
+                </tr>
+                <tr>
+                  <td>Taxi or ride app</td>
+                  <td>Evening travel and places away from the metro.</td>
+                </tr>
+                <tr>
+                  <td>Walking and cycling</td>
+                  <td>The seafront paths along Copacabana, Ipanema and Leblon.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- Sidebar with quick facts (definition list, as in the lecturer's examples) -->
+          <aside class="sidebar" aria-labelledby="facts-heading">
+            <h3 id="facts-heading">Quick facts</h3>
+            <dl>
+              <dt>Country</dt>
+              <dd>Brazil</dd>
+              <dt>Population</dt>
+              <dd>About 6.2 million (2022 census)</dd>
+              <dt>Language</dt>
+              <dd>Portuguese</dd>
+              <dt>Currency</dt>
+              <dd>Brazilian real (BRL)</dd>
+              <dt>Time zone</dt>
+              <dd>Brasília Time (UTC&minus;3)</dd>
+              <dt>Nickname</dt>
+              <dd><em>Cidade Maravilhosa</em> (Marvellous City)</dd>
+            </dl>
+          </aside>
+        </div>
+      </main>
+
+      <footer>
+        <p>&copy; 2026 Discover Rio. A student project for CPU4104 Web Development.</p>
+        <p>You have viewed this page <span id="visit-count">0</span> time(s) on this device.</p>
+        <p>Photo credits are listed in the README file.</p>
+      </footer>
+    </div>
+  </body>
+</html>

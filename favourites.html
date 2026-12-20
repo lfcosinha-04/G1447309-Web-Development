@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Discover Rio :: My Favourites</title>
+    <meta name="description" content="Your saved Rio de Janeiro attractions. Build your own list of places to visit." />
+    <meta property="og:title" content="Discover Rio :: My Favourites" />
+    <meta property="og:description" content="Your own list of places to visit in Rio de Janeiro." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="media/images/hero-rio-1600.jpg" />
+    <link rel="icon" type="image/png" href="media/images/favicon.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body data-page="favourites">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="container">
+      <header>
+        <div id="logo">
+          <h1><a href="index.html">Discover Rio</a></h1>
+
+          <!--Adding the Burger Menu (a button so it works with the keyboard)-->
+          <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+            <span class="line"></span>
+            <span class="line"></span>
+            <span class="line"></span>
+          </button>
+        </div>
+        <nav id="main-nav" aria-label="Main navigation">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="attractions.html">Attractions</a></li>
+            <li><a href="favourites.html" aria-current="page">Favourites <span class="fav-count">0</span></a></li>
+            <li><a href="about.html">About Rio</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main id="main-content">
+        <section>
+          <h2>My Favourites</h2>
+          <p>You have saved <strong><span class="fav-count">0</span></strong> attraction(s). Your list is kept in this browser, so it is still here when you refresh the page or come back later.</p>
+
+          <p id="status-message" class="status-message" aria-live="polite"></p>
+
+          <!-- Shown only when the list is empty -->
+          <p id="empty-message" hidden>
+            You have not saved any attractions yet. Go to the <a href="attractions.html">Attractions page</a> and choose
+            <strong>Add to Favourites</strong>.
+          </p>
+
+          <!-- JavaScript builds the saved attraction cards inside this element -->
+          <div class="cards" id="favourites-list"></div>
+        </section>
+      </main>
+
+      <footer>
+        <p>&copy; 2026 Discover Rio. A student project for CPU4104 Web Development.</p>
+        <p>You have viewed this page <span id="visit-count">0</span> time(s) on this device.</p>
+        <p>Photo credits are listed in the README file.</p>
+      </footer>
+    </div>
+  </body>
+</html>

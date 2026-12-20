@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Discover Rio :: Attractions</title>
+    <meta name="description" content="Six top attractions in Rio de Janeiro: Christ the Redeemer, Sugarloaf Mountain, Copacabana, Ipanema, the Botanical Garden and the Selarón Steps." />
+    <meta property="og:title" content="Discover Rio :: Attractions" />
+    <meta property="og:description" content="Search, filter and save Rio de Janeiro's top attractions." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="media/images/christ-the-redeemer.jpg" />
+    <link rel="icon" type="image/png" href="media/images/favicon.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body data-page="attractions">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="container">
+      <header>
+        <div id="logo">
+          <h1><a href="index.html">Discover Rio</a></h1>
+
+          <!--Adding the Burger Menu (a button so it works with the keyboard)-->
+          <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+            <span class="line"></span>
+            <span class="line"></span>
+            <span class="line"></span>
+          </button>
+        </div>
+        <nav id="main-nav" aria-label="Main navigation">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="attractions.html" aria-current="page">Attractions</a></li>
+            <li><a href="favourites.html">Favourites <span class="fav-count">0</span></a></li>
+            <li><a href="about.html">About Rio</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main id="main-content">
+        <section>
+          <h2>Attractions</h2>
+          <p>Search by name or keyword, or choose a category. Use <strong>View Details</strong> for visitor tips and <strong>Add to Favourites</strong> to save a place to your list.</p>
+
+          <!-- Search and category filter -->
+          <div class="search-filter">
+            <label for="search-input">Search attractions</label>
+            <input type="search" id="search-input" placeholder="For example: beach, statue, art" />
+
+            <p id="filter-label">Filter by category:</p>
+            <div class="filter-buttons" role="group" aria-labelledby="filter-label">
+              <button type="button" class="filter-btn active" data-category="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-btn" data-category="landmark" aria-pressed="false">Landmark</button>
+              <button type="button" class="filter-btn" data-category="beach" aria-pressed="false">Beach</button>
+              <button type="button" class="filter-btn" data-category="nature" aria-pressed="false">Nature</button>
+              <button type="button" class="filter-btn" data-category="culture" aria-pressed="false">Culture</button>
+            </div>
+          </div>
+
+          <!-- Messages read out by screen readers when they change -->
+          <p id="status-message" class="status-message" aria-live="polite"></p>
+          <p id="no-results" hidden>No attractions match your search. Try another word or choose "All".</p>
+
+          <div class="cards">
+            <!-- 1. Christ the Redeemer -->
+            <article class="card attraction" id="christ-the-redeemer" data-category="landmark">
+              <img src="media/images/christ-the-redeemer.jpg" width="800" height="600" alt="The Christ the Redeemer statue with its arms open, on top of Corcovado mountain" />
+              <div class="card-body">
+                <h3>Christ the Redeemer</h3>
+                <p class="card-meta"><span class="category">Landmark</span> <span class="location">Corcovado, Tijuca National Park</span></p>
+                <p>The 30-metre statue of Christ stands on top of Corcovado mountain, 700 metres above the city. It was completed in 1931 and is one of the New Seven Wonders of the World.</p>
+                <div class="details" id="details-christ" hidden>
+                  <ul>
+                    <li><strong>Getting there:</strong> the Corcovado train from Cosme Velho, or official vans.</li>
+                    <li><strong>Tip:</strong> go early in the morning, when it is less busy and clouds are less likely.</li>
+                  </ul>
+                </div>
+                <div class="card-buttons">
+                  <button type="button" class="btn btn-secondary details-btn" aria-expanded="false" aria-controls="details-christ">View Details</button>
+                  <button type="button" class="btn fav-btn" data-id="christ-the-redeemer">Add to Favourites</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. Sugarloaf Mountain -->
+            <article class="card attraction" id="sugarloaf-mountain" data-category="landmark">
+              <img src="media/images/sugarloaf-mountain.jpg" width="800" height="600" alt="Sugarloaf Mountain rising from the water at the entrance to Guanabara Bay" />
+              <div class="card-body">
+                <h3>Sugarloaf Mountain</h3>
+                <p class="card-meta"><span class="category">Landmark</span> <span class="location">Urca</span></p>
+                <p>A granite peak at the entrance to Guanabara Bay. A cable car, first opened in 1912, carries visitors up in two stages for wide views of the beaches and the city.</p>
+                <div class="details" id="details-sugarloaf" hidden>
+                  <ul>
+                    <li><strong>Getting there:</strong> the cable car station is at Praia Vermelha in Urca.</li>
+                    <li><strong>Tip:</strong> arrive about an hour before sunset to see the city in daylight and at night.</li>
+                  </ul>
+                </div>
+                <div class="card-buttons">
+                  <button type="button" class="btn btn-secondary details-btn" aria-expanded="false" aria-controls="details-sugarloaf">View Details</button>
+                  <button type="button" class="btn fav-btn" data-id="sugarloaf-mountain">Add to Favourites</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. Copacabana Beach -->
+            <article class="card attraction" id="copacabana-beach" data-category="beach">
+              <img src="media/images/copacabana-beach.jpg" width="800" height="600" alt="The long curved sand of Copacabana Beach with apartment buildings behind it" />
+              <div class="card-body">
+                <h3>Copacabana Beach</h3>
+                <p class="card-meta"><span class="category">Beach</span> <span class="location">Copacabana, South Zone</span></p>
+                <p>A four-kilometre curve of sand, famous for its black-and-white wave-patterned promenade and its huge New Year's Eve fireworks party.</p>
+                <div class="details" id="details-copacabana" hidden>
+                  <ul>
+                    <li><strong>Getting there:</strong> Metro Line 1 to Cardeal Arcoverde, Siqueira Campos or Cantagalo.</li>
+                    <li><strong>Tip:</strong> take only what you need to the beach and keep valuables out of sight.</li>
+                  </ul>
+                </div>
+                <div class="card-buttons">
+                  <button type="button" class="btn btn-secondary details-btn" aria-expanded="false" aria-controls="details-copacabana">View Details</button>
+                  <button type="button" class="btn fav-btn" data-id="copacabana-beach">Add to Favourites</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. Ipanema Beach -->
+            <article class="card attraction" id="ipanema-beach" data-category="beach">
+              <img src="media/images/ipanema-beach.jpg" width="800" height="600" alt="Ipanema Beach with the Two Brothers mountain at the far end of the sand" />
+              <div class="card-body">
+                <h3>Ipanema Beach</h3>
+                <p class="card-meta"><span class="category">Beach</span> <span class="location">Ipanema, South Zone</span></p>
+                <p>Made world-famous by the bossa nova song "The Girl from Ipanema", this beach is known for its relaxed atmosphere and the view of the Two Brothers mountain.</p>
+                <div class="details" id="details-ipanema" hidden>
+                  <ul>
+                    <li><strong>Getting there:</strong> Metro Line 1 to General Osório.</li>
+                    <li><strong>Tip:</strong> watch the sunset from Arpoador rock at the eastern end of the beach.</li>
+                  </ul>
+                </div>
+                <div class="card-buttons">
+                  <button type="button" class="btn btn-secondary details-btn" aria-expanded="false" aria-controls="details-ipanema">View Details</button>
+                  <button type="button" class="btn fav-btn" data-id="ipanema-beach">Add to Favourites</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 5. Rio de Janeiro Botanical Garden -->
+            <article class="card attraction" id="botanical-garden" data-category="nature">
+              <img src="media/images/botanical-garden.jpg" width="800" height="600" alt="A dark iron fountain surrounded by tall imperial palm trees in the Rio de Janeiro Botanical Garden" />
+              <div class="card-body">
+                <h3>Rio de Janeiro Botanical Garden</h3>
+                <p class="card-meta"><span class="category">Nature</span> <span class="location">Jardim Botânico</span></p>
+                <p>Founded in 1808, this peaceful park holds thousands of plant species, an orchid house and its famous avenue of imperial palms.</p>
+                <div class="details" id="details-garden" hidden>
+                  <ul>
+                    <li><strong>Getting there:</strong> buses along Rua Jardim Botânico stop near the main gate.</li>
+                    <li><strong>Tip:</strong> there is an entry fee, and a visit takes around two hours.</li>
+                  </ul>
+                </div>
+                <div class="card-buttons">
+                  <button type="button" class="btn btn-secondary details-btn" aria-expanded="false" aria-controls="details-garden">View Details</button>
+                  <button type="button" class="btn fav-btn" data-id="botanical-garden">Add to Favourites</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 6. Selarón Steps -->
+            <article class="card attraction" id="selaron-steps" data-category="culture">
+              <img src="media/images/selaron-steps.jpg" width="800" height="600" alt="The Selarón Steps covered in colourful red, yellow, green and blue tiles" />
+              <div class="card-body">
+                <h3>Selarón Steps</h3>
+                <p class="card-meta"><span class="category">Culture</span> <span class="location">Lapa and Santa Teresa</span></p>
+                <p>A public staircase covered in more than 2,000 colourful tiles from around the world, created by the Chilean-born artist Jorge Selarón as a tribute to the Brazilian people.</p>
+                <div class="details" id="details-selaron" hidden>
+                  <ul>
+                    <li><strong>Getting there:</strong> walk from the Lapa Arches; the steps start on Rua Joaquim Silva.</li>
+                    <li><strong>Tip:</strong> visit in the morning for better light and fewer people in your photos.</li>
+                  </ul>
+                </div>
+                <div class="card-buttons">
+                  <button type="button" class="btn btn-secondary details-btn" aria-expanded="false" aria-controls="details-selaron">View Details</button>
+                  <button type="button" class="btn fav-btn" data-id="selaron-steps">Add to Favourites</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>&copy; 2026 Discover Rio. A student project for CPU4104 Web Development.</p>
+        <p>You have viewed this page <span id="visit-count">0</span> time(s) on this device.</p>
+        <p>Photo credits are listed in the README file.</p>
+      </footer>
+    </div>
+  </body>
+</html>
